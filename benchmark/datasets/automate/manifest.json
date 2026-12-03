@@ -1,0 +1,21 @@
+{
+  "datasetId": "automate",
+  "source": "https://zenodo.org/records/7776208",
+  "license": "CC0-1.0",
+  "note": "原始包约 35 GB。这里只需要从 assemblies.zip 解压出 10-50 个装配 JSON 到 assembliesDir，元数据 parquet 不必下载。本文件随 benchmark/datasets/ 一起被 .gitignore 忽略。",
+  "dataset": {
+    "assembliesDir": "/Users/lvright/datasets/automate/assemblies",
+    "maxAssemblies": 20,
+    "allowedMateTypes": [
+      "FASTENED",
+      "PLANAR",
+      "REVOLUTE",
+      "CYLINDRICAL",
+      "SLIDER",
+      "PARALLEL",
+      "BALL",
+      "PIN_SLOT"
+    ],
+    "requireMcf": true
+  }
+}

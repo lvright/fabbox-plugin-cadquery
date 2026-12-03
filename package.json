@@ -1,0 +1,24 @@
+{
+  "name": "fabbox-cadquery",
+  "version": "0.5.0",
+  "private": true,
+  "description": "自然语言生成 2D/3D CAD：CADQuery（OCCT）脚本链路 + 图纸/图片重建，输出 STEP/STL/DXF/SVG 与预览图。",
+  "type": "module",
+  "main": "host/index.js",
+  "exports": {
+    ".": "./host/index.js",
+    "./package.json": "./package.json"
+  },
+  "license": "MIT",
+  "author": "Fabbox",
+  "keywords": [
+    "cad",
+    "cadquery",
+    "occt",
+    "step",
+    "stl",
+    "dxf",
+    "svg",
+    "manufacturing"
+  ]
+}

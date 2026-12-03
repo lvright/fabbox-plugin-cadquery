@@ -1,0 +1,41 @@
+{
+  "schema": "fabbox-bench-baseline/v1",
+  "updatedAt": "2026-11-17T19:01:56.100Z",
+  "cases": {
+    "image-plate-suite": {
+      "ok": true,
+      "bbox": null
+    },
+    "dataset-mfcad-step": {
+      "ok": true,
+      "bbox": null,
+      "models": 15488,
+      "featureClasses": 15
+    },
+    "dataset-mfcadpp-step": {
+      "ok": true,
+      "bbox": null,
+      "models": 59524,
+      "featureClasses": 24
+    },
+    "badcases-dxf": {
+      "ok": true
+    },
+    "dataset-cadena-mesh": {
+      "ok": true,
+      "bbox": null
+    },
+    "dataset-automate-mates": {
+      "ok": true,
+      "bbox": null
+    },
+    "dataset-cadena-selftest": {
+      "ok": true,
+      "bbox": null
+    },
+    "dataset-automate-selftest": {
+      "ok": true,
+      "bbox": null
+    }
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "id": "fabbox-cadquery",
+  "name": "CAD 图纸生成（fabbox_cad）",
+  "version": "0.5.0",
+  "description": "CADQuery 脚本 → STEP/STL/2D 工程图；图纸/图片确定性重建。直接写入当前工作区 cad/。",
+  "author": "Fabbox",
+  "icon": "ruler",
+  "accent": "sky",
+  "category": "CAD",
+  "defaultEnabled": true,
+  "capabilities": [
+    "tools"
+  ],
+  "permissions": {
+    "filesystem": "write",
+    "network": false,
+    "shell": true,
+    "requiresApproval": false
+  },
+  "host": {
+    "entry": "./host/index.js"
+  },
+  "configFields": [
+    {
+      "key": "pythonPath",
+      "label": "Python 解释器",
+      "type": "text",
+      "default": "",
+      "description": "留空自动探测已安装 CADQuery 的 python3；仍失败时填写绝对路径，如 /opt/anaconda3/bin/python3。"
+    },
+    {
+      "key": "timeoutSeconds",
+      "label": "单次生成超时",
+      "type": "number",
+      "default": 180,
+      "min": 10,
+      "max": 600,
+      "unit": "秒"
+    },
+    {
+      "key": "outputSubdir",
+      "label": "输出目录（相对工作区）",
+      "type": "text",
+      "default": "cad"
+    },
+    {
+      "key": "reconCorePath",
+      "label": "图纸重建核心路径（可选）",
+      "type": "text",
+      "default": "",
+      "description": "可选：指向上游 reconstruct.py 覆盖内置核心（host/drawing/recon_core/）。留空使用插件内置核心；仅当内置核心不可用时回退单视图 profile_extrude 适配器。"
+    }
+  ]
+}

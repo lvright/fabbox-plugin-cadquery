@@ -1,0 +1,27 @@
+{
+  "datasetId": "cadena-bench",
+  "source": "https://huggingface.co/datasets/kulibinai/cadena-bench",
+  "license": "MIT",
+  "note": "官方为单张 HF parquet（约 6.4 GB）。本地开发可导出前 N 行为 parquet，或导出 jsonl（mesh 字段用 meshBase64）。本文件随 benchmark/datasets/ 一起被 .gitignore 忽略。",
+  "dataset": {
+    "dataPath": "/Users/lvright/datasets/cadena/cadena-bench.jsonl",
+    "maxRows": 200,
+    "requiredColumns": [
+      "part_id",
+      "family",
+      "mesh",
+      "prompt",
+      "ref"
+    ],
+    "families": [
+      "shafts_and_bushings",
+      "gears_and_bearings",
+      "housings_and_frames",
+      "levers_and_profiles",
+      "springs_and_fasteners",
+      "tooling_and_gauges"
+    ],
+    "meshMinTriangles": 4,
+    "maxBboxMm": 5000
+  }
+}

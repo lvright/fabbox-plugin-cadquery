@@ -1,0 +1,93 @@
+{
+  "schema": "fabbox-bench/v1",
+  "version": "2026-11-17",
+  "note": "产品无关的 CAD 坏例/回归基准（原生内核已移除，design 用例随 fabbox_cad 下线）：suite 用例复用现有验收脚本；dataset 用例导入开源数据集子集并比对几何指标。",
+  "defaults": {
+    "bboxToleranceMm": 0.1,
+    "volumeTolerancePct": 1,
+    "timeoutMs": 180000
+  },
+  "cases": [
+    {
+      "id": "image-plate-suite",
+      "category": "image2cad",
+      "kind": "suite",
+      "command": "node",
+      "args": [
+        "plugins/fabbox/fabbox-cadquery/benchmark/verify/verify-image-to-cad.mjs"
+      ],
+      "expect": "全部通过",
+      "timeoutMs": 300000
+    },
+    {
+      "id": "dataset-mfcad-step",
+      "category": "datasets",
+      "kind": "dataset",
+      "manifest": "plugins/fabbox/fabbox-cadquery/benchmark/datasets/mfcad/manifest.json",
+      "timeoutMs": 1800000
+    },
+    {
+      "id": "dataset-mfcadpp-step",
+      "category": "datasets",
+      "kind": "dataset",
+      "manifest": "plugins/fabbox/fabbox-cadquery/benchmark/datasets/mfcadpp/manifest.json",
+      "timeoutMs": 5400000
+    },
+    {
+      "id": "dataset-cadena-mesh",
+      "category": "datasets",
+      "kind": "dataset",
+      "runner": "plugins/fabbox/fabbox-cadquery/benchmark/dataset_cadena.py",
+      "manifest": "plugins/fabbox/fabbox-cadquery/benchmark/datasets/cadena/manifest.json",
+      "timeoutMs": 600000,
+      "note": "CADENA-Bench 子集：STL 网格 + part_id/family/prompt/ref 契约（无数据 SKIP）"
+    },
+    {
+      "id": "dataset-automate-mates",
+      "category": "datasets",
+      "kind": "dataset",
+      "runner": "plugins/fabbox/fabbox-cadquery/benchmark/dataset_automate.py",
+      "manifest": "plugins/fabbox/fabbox-cadquery/benchmark/datasets/automate/manifest.json",
+      "timeoutMs": 600000,
+      "note": "AutoMate 子集：occurrences/mates（mateType 枚举、索引、mcfs 矩阵）（无数据 SKIP）"
+    },
+    {
+      "id": "dataset-cadena-selftest",
+      "category": "datasets",
+      "kind": "suite",
+      "command": "python3",
+      "args": [
+        "plugins/fabbox/fabbox-cadquery/benchmark/dataset_cadena.py",
+        "--self-test"
+      ],
+      "expect": "FABBOX_DATASET_RESULT",
+      "timeoutMs": 120000,
+      "note": "CADENA 适配器自测：合成 STL fixture 覆盖列/族/网格规则"
+    },
+    {
+      "id": "dataset-automate-selftest",
+      "category": "datasets",
+      "kind": "suite",
+      "command": "python3",
+      "args": [
+        "plugins/fabbox/fabbox-cadquery/benchmark/dataset_automate.py",
+        "--self-test"
+      ],
+      "expect": "FABBOX_DATASET_RESULT",
+      "timeoutMs": 120000,
+      "note": "AutoMate 适配器自测：合成装配 JSON 覆盖 mate 契约"
+    },
+    {
+      "id": "badcases-dxf",
+      "category": "badcases",
+      "kind": "suite",
+      "command": "python3",
+      "args": [
+        "plugins/fabbox/fabbox-cadquery/benchmark/badcases.py"
+      ],
+      "expect": "FABBOX_BADCASES_RESULT",
+      "timeoutMs": 180000,
+      "note": "注入缺陷的 DXF 坏例：重复线/端点间隙/零长度/单位/干净件回归"
+    }
+  ]
+}

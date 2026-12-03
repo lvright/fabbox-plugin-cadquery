@@ -1,0 +1,85 @@
+{
+  "schema": "fabbox-machining-sizes/v1",
+  "source": {
+    "datasetId": "mfcadpp",
+    "models": 2000,
+    "license": "CC BY 4.0",
+    "attribution": "Colligan, A. R., Robinson, T. T., Nolan, D. C., Hua, Y. & Cao, W. (2022). MFCAD++ Dataset. Queen's University Belfast. CC BY 4.0.",
+    "doi": "10.17034/d1fec5a0-8c10-4630-b02e-b92dc81df823",
+    "note": "由 plugins/fabbox/fabbox-cadquery/benchmark/scripts/step_features.py --emit-sizes 从 MFCAD++ STEP 的标注特征实例统计得到，只保留尺寸分位数，不含任何几何或模型文件。"
+  },
+  "ops": {
+    "slot": {
+      "classes": [
+        "rectangular_through_slot",
+        "circular_through_slot",
+        "triangular_through_slot",
+        "rectangular_blind_slot",
+        "v_circular_end_blind_slot",
+        "h_circular_end_blind_slot"
+      ],
+      "models": 551,
+      "lengthMm": {
+        "count": 1010,
+        "p10": 8.406,
+        "median": 21.774,
+        "p90": 41.181
+      },
+      "widthMm": {
+        "count": 1010,
+        "p10": 2.362,
+        "median": 8.954,
+        "p90": 23.566
+      },
+      "depthMm": {
+        "count": 1010,
+        "p10": 1.359,
+        "median": 3.379,
+        "p90": 13.735
+      }
+    },
+    "hole": {
+      "classes": [
+        "through_hole",
+        "blind_hole"
+      ],
+      "models": 951,
+      "depthMm": {
+        "count": 1094,
+        "p10": 3.509,
+        "median": 17.407,
+        "p90": 40.716
+      },
+      "diameterMm": {
+        "count": 1094,
+        "p10": 2.0,
+        "median": 2.15,
+        "p90": 6.958
+      }
+    },
+    "chamfer": {
+      "classes": [
+        "chamfer"
+      ],
+      "models": 533,
+      "legMm": {
+        "count": 533,
+        "p10": 0.1,
+        "median": 1.848,
+        "p90": 8.773
+      }
+    },
+    "fillet": {
+      "classes": [
+        "round"
+      ],
+      "models": 174,
+      "radiusMm": {
+        "count": 226,
+        "p10": 0.154,
+        "median": 0.466,
+        "p90": 1.756
+      }
+    }
+  }
+}

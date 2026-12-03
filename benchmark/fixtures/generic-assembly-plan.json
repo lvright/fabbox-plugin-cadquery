@@ -1,0 +1,10 @@
+{
+  "name": "generic-bracket-example",
+  "targetBbox": [100, 40, 45],
+  "parts": [
+    { "label": "base", "kind": "box", "size": [100, 5, 30], "position": [0, 0, 0] },
+    { "label": "post", "kind": "box", "size": [20, 40, 20], "position": [-34, 0, 0], "pattern": { "count": 3, "pitch": [34, 0, 0] } },
+    { "label": "pipe", "kind": "cylinder", "radius": 5, "height": 45, "position": [0, 0, -22] },
+    { "label": "imported-part", "kind": "step", "path": "cad/example.step", "position": [30, 0, 20], "rotation": [0, 0, 90] }
+  ]
+}

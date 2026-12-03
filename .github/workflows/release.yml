@@ -1,0 +1,75 @@
+name: Release plugin
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Resolve version
+        id: version
+        run: echo "value=${GITHUB_REF_NAME#v}" >> "$GITHUB_OUTPUT"
+
+      - name: Validate plugin.json
+        env:
+          VERSION: ${{ steps.version.outputs.value }}
+        run: |
+          node -e "const p=require('./plugin.json'); if(p.version!==process.env.VERSION){console.error('plugin.json version '+p.version+' != tag '+process.env.VERSION);process.exit(1)}"
+
+      - name: Package
+        env:
+          VERSION: ${{ steps.version.outputs.value }}
+        run: |
+          tar -czf "/tmp/plugin-${VERSION}.tgz" \
+            --exclude=./node_modules --exclude=./.git --exclude=./.github \
+            --exclude=./benchmark --exclude=__pycache__ --exclude='*.pyc' \
+            -C . .
+          cp "/tmp/plugin-${VERSION}.tgz" .
+          sha256sum "plugin-${VERSION}.tgz" > "plugin-${VERSION}.tgz.sha256"
+          echo "SHA256=$(cut -d' ' -f1 "plugin-${VERSION}.tgz.sha256")" >> "$GITHUB_ENV"
+
+      - name: Build market entry
+        env:
+          VERSION: ${{ steps.version.outputs.value }}
+          TAG: ${{ github.ref_name }}
+          REPO: ${{ github.repository }}
+        run: |
+          node scripts/build-market-entry.mjs \
+            --plugin plugin.json \
+            --asset "plugin-${VERSION}.tgz" \
+            --sha256 "${SHA256}" \
+            --url "https://github.com/${REPO}/releases/download/${TAG}/plugin-${VERSION}.tgz" \
+            --out market-entry.json
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          generate_release_notes: true
+          files: |
+            plugin-*.tgz
+            plugin-*.tgz.sha256
+            market-entry.json
+
+      # 可选：配置 MARKET_REPO（仓库变量）与 MARKET_DISPATCH_TOKEN（secret）后立即触发市场聚合。
+      - name: Notify market
+        env:
+          GH_TOKEN: ${{ secrets.MARKET_DISPATCH_TOKEN }}
+          MARKET_REPO: ${{ vars.MARKET_REPO }}
+        run: |
+          if [ -z "${GH_TOKEN:-}" ] || [ -z "${MARKET_REPO:-}" ]; then
+            echo "跳过市场通知：未配置 MARKET_REPO / MARKET_DISPATCH_TOKEN"
+            exit 0
+          fi
+          gh api "repos/${MARKET_REPO}/dispatches" -f event_type=plugin-release

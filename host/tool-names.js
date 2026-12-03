@@ -1,0 +1,21 @@
+/**
+ * 工具名常量
+ */
+export const TOOL_GENERATE = 'cadquery_generate'
+export const TOOL_REFERENCE = 'cadquery_reference'
+export const TOOL_LOCAL = 'cadquery_local'
+export const TOOL_DRAWING_SET = 'drawing_set_audit'
+export const TOOL_DRAWING_VIEWS = 'drawing_views_extract'
+export const TOOL_PART_BUILD = 'drawing_part_build'
+export const TOOL_ASSEMBLY_BUILD = 'drawing_assembly_build'
+export const TOOL_DRAWING_COMPARE = 'drawing_compare'
+export const TOOL_PART_PLAN = 'drawing_part_plan'
+export const TOOL_DXF_EXTRACT = 'drawing_dxf_extract'
+export const TOOL_DXF_AUDIT = 'drawing_dxf_audit'
+export const TOOL_DRAWING_RECONST = 'drawing_reconstruct'
+export const TOOL_STEP_INSPECT = 'cad_step_inspect'
+export const TOOL_STEP_HEAL = 'cad_step_heal'
+export const TOOL_DXF_CLEAN = 'cad_dxf_clean'
+export const TOOL_DELIVER = 'drawing_deliver'
+export const TOOL_PROFILE_EXTRACT = 'drawing_profile_extract'
+export const TOOL_SHEET_CENSUS = 'drawing_sheet_census'
